@@ -1,6 +1,6 @@
 /* SIGAP – JadiPrajurit */
 :root{
-  --versi:"2026.10.11-27";
+  --versi:"2026.10.11-28";
   --bg:#F3F2EC; --card:#FFFFFF; --ink:#17211B; --muted:#4B5550; --line:#E1DFD6; --line2:#ECEAE2;
   --hero:#1F3A2A; --hero-ink:#F3F2EC; --hero-soft:#D9E3D4;
   --btn:#17211B; --btn-ink:#FFFFFF; --field:#FFFFFF; --field-line:#C9C6BA;
@@ -283,3 +283,10 @@ nav.tabs button.tur-sorot{color:var(--ink);background:var(--good-soft);border-ra
 #tur .btn{min-height:46px}
 #tur :focus-visible{outline-color:var(--hero-ink)}
 @media (hover:hover){#tur .btn:hover{filter:brightness(.92)}#tur .btn.ghost:hover{background:rgba(241,244,238,.12);filter:none}}
+
+/* Kartu target nilai 100 */
+table.target{width:100%;border-collapse:collapse;font-size:13px;line-height:1.35}
+table.target th,table.target td{padding:8px 6px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+table.target thead th{font-size:12px;font-weight:800;color:var(--ink)}
+table.target tbody th{font-weight:700;color:var(--ink);width:26%}
+table.target td{color:var(--ink)}

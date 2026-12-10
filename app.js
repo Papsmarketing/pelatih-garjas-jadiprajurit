@@ -4,7 +4,7 @@
  */
 (function () {
   'use strict';
-  var VERSI = '2026.10.11-27';
+  var VERSI = '2026.10.11-28';
   var BACKEND_DIHARAPKAN = '2026.10.11-11';
   (window.VERSI_FILE = window.VERSI_FILE || {})['app.js'] = VERSI;
 
@@ -1405,6 +1405,28 @@
   }
 
   /* ---------------- Profil ---------------- */
+  /* ---------------- Kartu info: target nilai 100 per matra ---------------- */
+  // Data dari dokumen tim JadiPrajurit (bukan juknis resmi). Hanya ditampilkan, tidak dipakai menghitung nilai.
+  var TARGET100 = [
+    ['Lari 12 menit', ['3.200–3.509 m', '3.200–3.400 m', '3.500 m']],
+    ['Pull-up', ['17–20 kali', '15–17 kali', '18 kali']],
+    ['Push-up', ['43–50 kali', '40–50 kali', '43 kali']],
+    ['Sit-up', ['40–50 kali', '40–50 kali', '–']],
+    ['Shuttle run', ['16 detik', '16–18 detik', '–']],
+    ['Renang', ['50 m, ±50 detik', '25 m, 40–50 detik', '25 m']]
+  ];
+  function kartuTarget100() {
+    var h = '<div class="card stack"><h2>Target nilai 100 per matra</h2>';
+    h += '<p class="small muted" style="margin:0">Angka yang perlu dicapai untuk mendapat nilai 100. Push-up, sit-up, dan pull-up dihitung dalam 1 menit.</p>';
+    h += '<table class="target"><thead><tr><th scope="col">Item</th><th scope="col">AD</th><th scope="col">AL</th><th scope="col">AU</th></tr></thead><tbody>';
+    TARGET100.forEach(function (r) {
+      h += '<tr><th scope="row">' + esc(r[0]) + '</th>' + r[1].map(function (v) { return '<td>' + esc(v) + '</td>'; }).join('') + '</tr>';
+    });
+    h += '</tbody></table>';
+    h += '<p class="tiny muted" style="margin:0">Jalur: AD (Akmil, Bintara, Tamtama), AL (AAL, Bintara, Tamtama), AU (AAU, Bintara, Tamtama). Tanda – berarti tidak ada data.</p>';
+    h += '<div class="note warnbox">Data dari tim JadiPrajurit, belum dicocokkan dengan juknis resmi. Perhitungan nilai di aplikasi tidak memakai tabel ini.</div></div>';
+    return h;
+  }
   function viewProfil() {
     var p = S.profil;
     var h = '<div class="top"><div><h1>Profil &amp; data diri</h1><div class="sub">Terdaftar sejak ' + esc(p.regAt ? fmtDate(p.regAt) : '-') + '</div></div></div>';
@@ -1418,6 +1440,7 @@
       h += '<div class="small"><b>' + esc(lbl) + '</b> <span class="muted">(' + it.unit + ', hasil → nilai)</span><br>' + esc(t.join(', ')) + '</div>';
     });
     h += '</div></details></div>';
+    h += kartuTarget100();
     h += kartuManual('Manual book', 'Panduan lengkap memakai SIGAP: semua fitur, tips, dan tanya jawab.');
     h += '<button class="btn ghost" data-tur="ulang">Lihat lagi pengenalan aplikasi</button>';
     h += grupCard();
