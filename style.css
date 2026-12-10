@@ -280,3 +280,6 @@ h2{font-size:16px;letter-spacing:-0.01em}
 #tur .btn{background:var(--hero-ink);color:var(--hero)}
 #tur .btn.ghost{background:transparent;color:var(--hero-ink);border:1px solid var(--hero-soft)}
 nav.tabs button.tur-sorot{color:var(--ink);background:var(--good-soft);border-radius:12px;box-shadow:0 0 0 2px var(--good)}
+#tur .btn{min-height:46px}
+#tur :focus-visible{outline-color:var(--hero-ink)}
+@media (hover:hover){#tur .btn:hover{filter:brightness(.92)}#tur .btn.ghost:hover{background:rgba(241,244,238,.12);filter:none}}

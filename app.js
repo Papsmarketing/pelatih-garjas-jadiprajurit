@@ -175,7 +175,7 @@
   function renderTur() {
     var el = $('#tur');
     if (tur == null) { if (el) el.remove(); return; }
-    if (!el) { el = document.createElement('div'); el.id = 'tur'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-label', 'Pengenalan SIGAP'); document.body.appendChild(el); }
+    if (!el) { el = document.createElement('div'); el.id = 'tur'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-label', 'Pengenalan SIGAP'); el.setAttribute('aria-live', 'polite'); document.body.appendChild(el); }
     var t = TUR[tur];
     el.innerHTML = '<div class="tiny">Langkah ' + (tur + 1) + ' dari ' + TUR.length + '</div><h2>' + esc(t[1]) + '</h2><p class="small" style="margin:0">' + esc(t[2]) + '</p><div class="btns"><button type="button" class="btn ghost small" data-tur="lewati">Lewati</button><button type="button" class="btn small" data-tur="lanjut">' + (tur === TUR.length - 1 ? 'Selesai' : 'Lanjut') + '</button></div>';
   }
@@ -184,6 +184,7 @@
     if (aksi === 'lanjut' && tur < TUR.length - 1) tur++;
     else { tur = null; lsSet(kunciTur(), 1); }
     renderNav(); renderTur();
+    var l = $('#tur [data-tur="lanjut"]'); if (l) l.focus();
   }
   function renderNav() {
     $('#nav').innerHTML = TABS.map(function (t) { return '<button type="button" data-tab="' + t[0] + '"' + (tab === t[0] ? ' aria-current="page"' : '') + (tur != null && TUR[tur][0] === t[0] ? ' class="tur-sorot"' : '') + '>' + icon(t[2]) + '<span>' + t[1] + '</span></button>'; }).join('');
@@ -368,6 +369,7 @@
       bukti[i] = b; segarkanSyarat();
     }, function (err) { syaratErr = err.message; segarkanSyarat(); });
   });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && tur != null) geserTur('lewati'); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && modalSyarat) tutupSyarat(); });
   function statusSyarat() {
     if (!S.email && lsGet(LS_ARENA_LINK) && !buktiLengkap()) return '<div class="note goodbox small">Kamu diajak duel live! Isi data singkat lalu langsung duel. Bukti syarat pendaftaran diminta setelah duel pertama.</div>';
