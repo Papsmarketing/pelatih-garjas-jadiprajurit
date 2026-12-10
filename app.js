@@ -4,7 +4,7 @@
  */
 (function () {
   'use strict';
-  var VERSI = '2026.10.11-26';
+  var VERSI = '2026.10.11-27';
   var BACKEND_DIHARAPKAN = '2026.10.11-11';
   (window.VERSI_FILE = window.VERSI_FILE || {})['app.js'] = VERSI;
 
@@ -1422,6 +1422,7 @@
     h += '<button class="btn ghost" data-tur="ulang">Lihat lagi pengenalan aplikasi</button>';
     h += grupCard();
     h += adminCard();
+    h += kartuPasang();
     h += '<div class="card stack"><h2>Akun</h2><p class="small muted" style="margin:0">Masuk sebagai ' + esc(p.email) + '.</p><button class="btn ghost" id="logout">Keluar</button></div>';
     return h;
   }
@@ -1546,6 +1547,7 @@
       case 'clear-log': draft = { date: todayStr(), items: {}, sim: false, note: '' }; tab = 'catat'; var d = $('#f-date'); if (d) d.value = ''; ITEMS.forEach(function (it) { var el = $('#f-' + it.key); if (el) el.value = ''; }); render(); break;
       case 'save-profile': if (!busy) saveProfile(); break;
       case 'logout': logout(); break;
+      case 'pasang-app': if (pasang) { var pp = pasang; pasang = null; pp.prompt(); pp.userChoice.then(function () { render(); }, function () { render(); }); } break;
       case 'confirm-admin': if (!busy) konfirmasiAdmin(); break;
       case 'syarat-buka': bukaSyarat(); break;
       case 'syarat-tutup': tutupSyarat(); break;
@@ -1569,6 +1571,23 @@
       if (draft.verif && draft.verif[k] && v !== draft.verif[k].nilai) { delete draft.verif[k]; var t = $('#vf-' + k); if (t) t.remove(); }
     }
   });
+
+  /* ---------------- Pasang di layar utama (PWA) ---------------- */
+  var pasang = null; // event beforeinstallprompt (Chrome/Edge/Android); iOS tidak punya, jadi diberi petunjuk manual
+  window.addEventListener('beforeinstallprompt', function (e) {
+    e.preventDefault(); pasang = e;
+    var a = document.activeElement;
+    if (S.email && tab === 'profil' && !(a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))) render();
+  });
+  window.addEventListener('appinstalled', function () { pasang = null; if (S.email && tab === 'profil') render(); });
+  function kartuPasang() {
+    var standalone = (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone;
+    if (standalone) return '';
+    if (pasang) return '<div class="card stack"><h2>Pasang di layar utama</h2><p class="small muted" style="margin:0">Buka SIGAP langsung dari layar HP, tanpa membuka browser dulu.</p><button class="btn" id="pasang-app">Pasang SIGAP</button></div>';
+    if (/iphone|ipad|ipod/i.test(navigator.userAgent)) return '<div class="card stack"><h2>Pasang di layar utama</h2><p class="small muted" style="margin:0">Di Safari, ketuk tombol Bagikan, lalu pilih Tambah ke Layar Utama.</p></div>';
+    return '';
+  }
+  if ('serviceWorker' in navigator) window.addEventListener('load', function () { navigator.serviceWorker.register('sw.js').catch(function () { }); });
 
   /* ---------------- Mulai ---------------- */
   if (/[?&]cek=1/.test(location.search)) { renderCek(); return; }
