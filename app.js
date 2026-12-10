@@ -4,7 +4,7 @@
  */
 (function () {
   'use strict';
-  var VERSI = '2026.10.11-28';
+  var VERSI = '2026.10.11-29';
   var BACKEND_DIHARAPKAN = '2026.10.11-11';
   (window.VERSI_FILE = window.VERSI_FILE || {})['app.js'] = VERSI;
 
@@ -1424,7 +1424,7 @@
     });
     h += '</tbody></table>';
     h += '<p class="tiny muted" style="margin:0">Jalur: AD (Akmil, Bintara, Tamtama), AL (AAL, Bintara, Tamtama), AU (AAU, Bintara, Tamtama). Tanda – berarti tidak ada data.</p>';
-    h += '<div class="note warnbox">Data dari tim JadiPrajurit, belum dicocokkan dengan juknis resmi. Perhitungan nilai di aplikasi tidak memakai tabel ini.</div></div>';
+    h += '<div class="note warnbox">Data dari tim JadiPrajurit, belum dicocokkan dengan juknis resmi. Nilai dihitung dari tabel di kartu Standar nilai di atas.</div></div>';
     return h;
   }
   function viewProfil() {
