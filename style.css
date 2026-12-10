@@ -1,6 +1,6 @@
 /* SIGAP – JadiPrajurit */
 :root{
-  --versi:"2026.10.11-25";
+  --versi:"2026.10.11-26";
   --bg:#F3F2EC; --card:#FFFFFF; --ink:#17211B; --muted:#4B5550; --line:#E1DFD6; --line2:#ECEAE2;
   --hero:#1F3A2A; --hero-ink:#F3F2EC; --hero-soft:#D9E3D4;
   --btn:#17211B; --btn-ink:#FFFFFF; --field:#FFFFFF; --field-line:#C9C6BA;
@@ -271,3 +271,12 @@ h2{font-size:16px;letter-spacing:-0.01em}
 .fitur-hl{border-color:#EE8A2A;background:#FBEBDA;color:#5A2805}
 .fitur-hl .fi-ikon{background:#EE8A2A;color:#1B1004}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .fitur-hl{background:#3A2414;color:#F8D2AA}}
+
+/* Tur pengenalan */
+#tur{position:fixed;left:12px;right:12px;bottom:calc(76px + env(safe-area-inset-bottom,0px));max-width:496px;margin:0 auto;z-index:8;background:var(--hero);color:var(--hero-ink);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:6px;box-shadow:0 8px 28px rgba(0,0,0,.3)}
+#tur h2{margin:0;color:inherit}
+#tur .tiny{color:var(--hero-soft)}
+#tur .btns{justify-content:flex-end}
+#tur .btn{background:var(--hero-ink);color:var(--hero)}
+#tur .btn.ghost{background:transparent;color:var(--hero-ink);border:1px solid var(--hero-soft)}
+nav.tabs button.tur-sorot{color:var(--ink);background:var(--good-soft);border-radius:12px;box-shadow:0 0 0 2px var(--good)}

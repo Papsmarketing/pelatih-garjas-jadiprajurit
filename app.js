@@ -4,7 +4,7 @@
  */
 (function () {
   'use strict';
-  var VERSI = '2026.10.11-25';
+  var VERSI = '2026.10.11-26';
   var BACKEND_DIHARAPKAN = '2026.10.11-11';
   (window.VERSI_FILE = window.VERSI_FILE || {})['app.js'] = VERSI;
 
@@ -161,8 +161,32 @@
   };
   function icon(n, size) { return '<svg aria-hidden="true" width="' + (size || 22) + '" height="' + (size || 22) + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' + IC[n] + '</svg>'; }
   var TABS = [['beranda', 'Beranda', 'home'], ['catat', 'Catat', 'plus'], ['progres', 'Progres', 'chart'], ['peringkat', 'Peringkat', 'trophy'], ['program', 'Program', 'cal'], ['profil', 'Profil', 'user']];
+  /* ---------------- Tur pengenalan (sekali per akun per perangkat) ---------------- */
+  var LS_TUR = 'sigap-tur-v1', tur = null;
+  var TUR = [
+    ['beranda', 'Beranda', 'Ringkasan nilai jasmanimu, hitung mundur tes, dan jalan pintas ke Battle.'],
+    ['catat', 'Catat', 'Catat hasil latihan atau tes. Ada stopwatch, dan tes kamera yang menghitung gerakan otomatis.'],
+    ['progres', 'Progres', 'Grafik perkembangan tiap item dan ringkasan mingguan yang bisa disalin atau dikirim ke WhatsApp.'],
+    ['peringkat', 'Peringkat', 'Posisimu di antara casis lain. Dari sini kamu juga bisa Battle: tantang casis atau duel live.'],
+    ['program', 'Program', 'Program latihan mingguan yang menyesuaikan hasil tes awalmu.'],
+    ['profil', 'Profil', 'Isi tanggal tes jasmani dan data dirimu, buka manual book, atau keluar akun. Pengenalan ini bisa diulang dari sini.']
+  ];
+  function kunciTur() { return LS_TUR + '-' + String(S.email || '').toLowerCase(); }
+  function renderTur() {
+    var el = $('#tur');
+    if (tur == null) { if (el) el.remove(); return; }
+    if (!el) { el = document.createElement('div'); el.id = 'tur'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-label', 'Pengenalan SIGAP'); document.body.appendChild(el); }
+    var t = TUR[tur];
+    el.innerHTML = '<div class="tiny">Langkah ' + (tur + 1) + ' dari ' + TUR.length + '</div><h2>' + esc(t[1]) + '</h2><p class="small" style="margin:0">' + esc(t[2]) + '</p><div class="btns"><button type="button" class="btn ghost small" data-tur="lewati">Lewati</button><button type="button" class="btn small" data-tur="lanjut">' + (tur === TUR.length - 1 ? 'Selesai' : 'Lanjut') + '</button></div>';
+  }
+  function geserTur(aksi) {
+    if (aksi === 'ulang') { tur = 0; go('beranda'); return; }
+    if (aksi === 'lanjut' && tur < TUR.length - 1) tur++;
+    else { tur = null; lsSet(kunciTur(), 1); }
+    renderNav(); renderTur();
+  }
   function renderNav() {
-    $('#nav').innerHTML = TABS.map(function (t) { return '<button type="button" data-tab="' + t[0] + '"' + (tab === t[0] ? ' aria-current="page"' : '') + '>' + icon(t[2]) + '<span>' + t[1] + '</span></button>'; }).join('');
+    $('#nav').innerHTML = TABS.map(function (t) { return '<button type="button" data-tab="' + t[0] + '"' + (tab === t[0] ? ' aria-current="page"' : '') + (tur != null && TUR[tur][0] === t[0] ? ' class="tur-sorot"' : '') + '>' + icon(t[2]) + '<span>' + t[1] + '</span></button>'; }).join('');
   }
   function go(t) {
     tab = t;
@@ -1393,6 +1417,7 @@
     });
     h += '</div></details></div>';
     h += kartuManual('Manual book', 'Panduan lengkap memakai SIGAP: semua fitur, tips, dan tanya jawab.');
+    h += '<button class="btn ghost" data-tur="ulang">Lihat lagi pengenalan aplikasi</button>';
     h += grupCard();
     h += adminCard();
     h += '<div class="card stack"><h2>Akun</h2><p class="small muted" style="margin:0">Masuk sebagai ' + esc(p.email) + '.</p><button class="btn ghost" id="logout">Keluar</button></div>';
@@ -1475,11 +1500,14 @@
     else v = tab === 'catat' ? viewCatat() : tab === 'progres' ? viewProgres() : tab === 'peringkat' ? viewPeringkat() : tab === 'battle' ? viewBattle() : tab === 'bagikan' ? viewBagikan() : tab === 'program' ? viewProgram() : tab === 'profil' ? viewProfil() : viewBeranda();
     $('#app').innerHTML = '<div class="stack">' + v + '</div>';
     nav.style.display = gate ? 'none' : '';
+    if (gate) tur = null; else if (tur == null && tab === 'beranda' && !lsGet(kunciTur())) tur = 0;
     if (!gate) renderNav();
+    renderTur();
     if (!gate && tab === 'beranda' && S.catatan.length && !LB.data && !LB.loading && !LB.err) muatLB(false).catch(function () { });
   }
   document.addEventListener('click', function (e) {
     var b = e.target.closest('button,a'); if (!b) return;
+    if (b.dataset.tur) { geserTur(b.dataset.tur); return; }
     if (b.dataset.tab) { go(b.dataset.tab); return; }
     if (b.dataset.go) { if (b.dataset.go === 'bagikan') share.mode = 'ringkasan'; go(b.dataset.go); return; }
     if (b.dataset.bagikan) { var pb = b.dataset.bagikan.split('|'); bagikanLatihan(pb[0], pb[1]); return; }
